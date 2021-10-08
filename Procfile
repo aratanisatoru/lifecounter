@@ -1,1 +1,1 @@
-discordbot: python yugioulife.py
+discordbot: python discordbot.py
