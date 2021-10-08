@@ -79,8 +79,6 @@ async def on_message(message):
         if coinresult == 2:
             resulttext = '裏'
         await message.channel.send(resulttext)
-    if message.content == 'ブルーアイズ':
-        await message.channel.send('ホワイトドラゴン')
 
 # Botの起動とDiscordサーバーへの接続
 client.run(TOKEN)
