@@ -1,3 +1,5 @@
+#関数の読み込み
+import browstext
 # インストールした discord.py を読み込む
 import discord
 import random
@@ -79,6 +81,8 @@ async def on_message(message):
         if coinresult == 2:
             resulttext = '裏'
         await message.channel.send(resulttext)
+
+    await browstext.addfunk(message)
 
 # Botの起動とDiscordサーバーへの接続
 client.run(TOKEN)
