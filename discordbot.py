@@ -1,6 +1,6 @@
 #関数の読み込み
 import browstext
-import serchcordtext
+import serchcardtext
 # インストールした discord.py を読み込む
 import discord
 import random
