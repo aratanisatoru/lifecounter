@@ -1,5 +1,6 @@
 #関数の読み込み
 import browstext
+import serchcordtext
 # インストールした discord.py を読み込む
 import discord
 import random
@@ -69,10 +70,16 @@ async def on_message(message):
         lifeA=lifeA
         lifeB=int(lifeB/2)
         await message.channel.send('A```fix\r\n' + str(lifeA) + '\r\n```B```css\r\n' + str(lifeB) + '\r\n```')
+    
+    #現在のライフを返す
+    if message.content == 'now':
+        await message.channel.send('A```fix\r\n' + str(lifeA) + '\r\n```B```css\r\n' + str(lifeB) + '\r\n```')
 
+    #サイコロを振る
     if message.content == 'dice':
         await message.channel.send(random.randint(1,6))
 
+    #コインを投げる
     if message.content == 'coin':
         resulttext = '表'
         coinresult = random.randint(1,2)
@@ -83,6 +90,10 @@ async def on_message(message):
         await message.channel.send(resulttext)
 
     await browstext.addfunk(message)
+
+    #検索処理へ
+    if '???' in message.content:
+        await serchcordtext.searchword(message)
 
 # Botの起動とDiscordサーバーへの接続
 client.run(TOKEN)
