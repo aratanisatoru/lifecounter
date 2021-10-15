@@ -93,7 +93,7 @@ async def on_message(message):
 
     #検索処理へ
     if '???' in message.content:
-        await serchcordtext.searchword(message)
+        await serchcrdtext.searchword(message)
 
 # Botの起動とDiscordサーバーへの接続
 client.run(TOKEN)
