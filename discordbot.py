@@ -61,12 +61,12 @@ async def on_message(message):
         lifeB=lifeB+int(lifemin[1])
         await message.channel.send('A```fix\r\n' + str(lifeA) + '\r\n```B```css\r\n' + str(lifeB) + '\r\n```')
 
-    if 'a/' in message.content:
+    if message.content == 'a/':
         lifeA=int(lifeA/2)
         lifeB=lifeB
         await message.channel.send('A```fix\r\n' + str(lifeA) + '\r\n```B```css\r\n' + str(lifeB) + '\r\n```')
 
-    if 'b/' in message.content:
+    if message.content == 'b/':
         lifeA=lifeA
         lifeB=int(lifeB/2)
         await message.channel.send('A```fix\r\n' + str(lifeA) + '\r\n```B```css\r\n' + str(lifeB) + '\r\n```')
@@ -78,6 +78,13 @@ async def on_message(message):
     #サイコロを振る
     if message.content == 'dice':
         await message.channel.send(random.randint(1,6))
+    #先攻後攻を決める
+    if message.content == 'rice':
+        senkou=random.randint(1,2)
+        if senkou == 1:
+            await message.channel.send('あなたが先行です')
+        else:
+            await message.channel.send('あなたが後攻です')
 
     #コインを投げる
     if message.content == 'coin':
