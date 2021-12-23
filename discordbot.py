@@ -88,15 +88,37 @@ async def on_message(message):
 
     #コインを投げる
     if message.content == 'coin':
-        resulttext = '表'
+        resulttext = 'おもて'
         coinresult = random.randint(1,2)
         if coinresult == 1:
-            resulttext = '表'
+            resulttext = '```fix\r\nおもて\r\n```'
         if coinresult == 2:
-            resulttext = '裏'
+            resulttext = '```\r\nうら\r\n```'
         await message.channel.send(resulttext)
 
     await browstext.addfunk(message)
+
+    #コインを複数投げる
+    if 'coins' in message.content:
+        coincounter = 0
+        coincount = message.content.split('s')
+        if coincount[1].isdecimal() == True:
+            if 1<= int(coincount[1]) <= 10:
+                coincounter=int(coincount[1])
+                resultset = ''
+                for i in range(coincounter):
+                    resulttext = 'おもて'
+                    coinresult = random.randint(1,2)
+                    if coinresult == 1:
+                        resulttext = '```fix\r\nおもて\r\n```'
+                    if coinresult == 2:
+                        resulttext = '```\r\nうら\r\n```'
+                    resultset = resulttext+' '+resultset
+                await message.channel.send(resultset)
+            else:
+                await message.channel.send('coinsの対応範囲は1~10の整数です')
+        else:
+            await message.channel.send('coinsの後には整数を入れてね^^;')
 
     #検索処理へ
     if '???' in message.content:
